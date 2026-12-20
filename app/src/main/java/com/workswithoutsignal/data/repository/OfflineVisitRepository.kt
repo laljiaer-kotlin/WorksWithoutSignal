@@ -8,6 +8,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import com.workswithoutsignal.data.local.VisitDao
 import com.workswithoutsignal.data.local.VisitEntity
+import com.workswithoutsignal.data.remote.VisitRemoteDataSource
 import com.workswithoutsignal.data.sync.VisitSyncWorker
 import com.workswithoutsignal.domain.model.Visit
 import com.workswithoutsignal.domain.repository.VisitRepository
@@ -21,9 +22,11 @@ import javax.inject.Singleton
 class OfflineVisitRepository @Inject constructor(
     private val dao: VisitDao,
     private val workManager: WorkManager,
+    private val remoteDataSource: VisitRemoteDataSource,
 ) : VisitRepository {
     override fun observeToday() = dao.observeToday().map { entities -> entities.map(VisitEntity::toDomain) }
     override fun observeSynced() = dao.observeSynced().map { entities -> entities.map(VisitEntity::toDomain) }
+    override suspend fun getServerVisits() = remoteDataSource.getVisits()
 
     override suspend fun save(visit: Visit) {
         dao.insert(VisitEntity.fromDomain(visit))

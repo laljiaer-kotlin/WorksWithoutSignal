@@ -40,7 +40,10 @@ fun TodayRoute(
 @Composable
 fun SyncedVisitsRoute(viewModel: VisitViewModel = hiltViewModel(), onBack: () -> Unit) {
     val visits by viewModel.syncedVisits.collectAsState()
-    SyncedVisitsScreen(visits = visits, onBack = onBack)
+    val isLoading by viewModel.syncedVisitsLoading.collectAsState()
+    val error by viewModel.syncedVisitsError.collectAsState()
+    LaunchedEffect(Unit) { viewModel.loadSyncedVisits() }
+    SyncedVisitsScreen(visits = visits, isLoading = isLoading, error = error, onRefresh = viewModel::loadSyncedVisits, onBack = onBack)
 }
 
 @Composable
@@ -131,7 +134,13 @@ fun VisitScreen(visits: List<Visit>, isLoading: Boolean, isOnline: Boolean, sync
 }
 
 @Composable
-fun SyncedVisitsScreen(visits: List<Visit>, onBack: () -> Unit) {
+fun SyncedVisitsScreen(
+    visits: List<Visit>,
+    isLoading: Boolean,
+    error: String?,
+    onRefresh: () -> Unit,
+    onBack: () -> Unit,
+) {
     val green = Color(0xFF216B4B); val muted = Color(0xFF6C7971)
     Scaffold(containerColor = Color(0xFFF5F6F1)) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).padding(horizontal = 22.dp)) {
@@ -139,7 +148,14 @@ fun SyncedVisitsScreen(visits: List<Visit>, onBack: () -> Unit) {
             Text("SYNCED VISITS", color = green, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(12.dp)); Text("On the server", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(20.dp))
-            if (visits.isEmpty()) Text("No synced visits yet.", color = muted)
+            if (isLoading) {
+                Box(Modifier.fillMaxWidth().padding(top = 36.dp), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(color = green)
+                }
+            } else if (error != null) {
+                Text(error, color = Color(0xFFB3261E), style = MaterialTheme.typography.bodyMedium)
+                TextButton(onClick = onRefresh) { Text("Try again", color = green) }
+            } else if (visits.isEmpty()) Text("No visits found on the server.", color = muted)
             else LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(visits, key = Visit::id) { VisitCard(it, Color(0xFF16231E), muted, green, onEdit = {}, onDelete = {}) }
             }

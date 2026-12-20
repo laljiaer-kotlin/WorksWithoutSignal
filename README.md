@@ -60,3 +60,4 @@ The Android module uses `minSdk = 26`, `compileSdk = 37`, and `targetSdk = 37`. 
 ## Current scope and next steps
 
 The implementation covers local visit capture, persistence, editing/deletion, navigation, connectivity display, and background upload/retry. The current endpoint is a non-persistent demo service. Before production use, replace it with a real authenticated API and add automated tests for repository mapping, upload success/failure, worker retry behavior, and UI flows. Other useful additions include photo capture, pagination for long visit histories, and an explicit upload error detail for each visit.
+

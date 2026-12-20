@@ -8,6 +8,7 @@ import dagger.assisted.AssistedInject
 import androidx.hilt.work.HiltWorker
 import com.workswithoutsignal.data.local.VisitDao
 import com.workswithoutsignal.data.remote.VisitRemoteDataSource
+import kotlinx.coroutines.CancellationException
 
 @HiltWorker
 class VisitSyncWorker @AssistedInject constructor(
@@ -22,6 +23,8 @@ class VisitSyncWorker @AssistedInject constructor(
             visitDao.markSynced(visit.id)
         }
         Result.success()
+    } catch (cancellation: CancellationException) {
+        throw cancellation
     } catch (_: Exception) {
         Result.retry()
     }
