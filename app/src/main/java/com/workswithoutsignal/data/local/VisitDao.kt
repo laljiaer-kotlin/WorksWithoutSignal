@@ -11,6 +11,9 @@ interface VisitDao {
     @Query("SELECT * FROM visits WHERE date(createdAt / 1000, 'unixepoch', 'localtime') = date('now','localtime') ORDER BY createdAt DESC")
     fun observeToday(): Flow<List<VisitEntity>>
 
+    @Query("SELECT * FROM visits WHERE synced = 1 ORDER BY createdAt DESC")
+    fun observeSynced(): Flow<List<VisitEntity>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(visit: VisitEntity)
 

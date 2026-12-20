@@ -4,9 +4,12 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#216B4B" android:pathData="M32,24 L76,24 Q80,24 80,28 L80,80 Q80,84 76,84 L32,84 Q28,84 28,80 L28,28 Q28,24 32,24 Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M38,34 L70,34 L70,77 L38,77 Z" />
-    <path android:fillColor="#DCEBE2" android:pathData="M45,42 L63,42 L63,45 L45,45 Z M45,51 L61,51 L61,54 L45,54 Z M45,60 L55,60 L55,63 L45,63 Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M32,31 L40,31 L40,36 L32,36 Z M32,45 L40,45 L40,50 L32,50 Z M32,59 L40,59 L40,64 L32,64 Z" />
-    <path android:fillColor="#216B4B" android:pathData="M58,64 L63,69 L76,54 L81,58 L63,79 L54,68 Z" />
+    <!-- Soft shadow gives the paper depth while staying inside the adaptive-icon safe zone. -->
+    <path android:fillColor="#A8BCAF" android:pathData="M34,22 L72,22 Q78,22 78,28 L78,78 Q78,84 72,84 L34,84 Q28,84 28,78 L28,28 Q28,22 34,22 Z" />
+    <path android:fillColor="#FFFDF7" android:pathData="M32,20 L70,20 Q76,20 76,26 L76,76 Q76,82 70,82 L32,82 Q26,82 26,76 L26,26 Q26,20 32,20 Z" />
+    <path android:fillColor="#216B4B" android:pathData="M40,20 L40,31 Q40,34 43,32 L51,27 L59,32 Q62,34 62,31 L62,20 Z" />
+    <path android:fillColor="#D8E6D8" android:pathData="M39,42 L62,42 L62,46 L39,46 Z M39,53 L57,53 L57,57 L39,57 Z M39,64 L50,64 L50,68 L39,68 Z" />
+    <path android:fillColor="#4C8A64" android:pathData="M28,40 L35,40 L35,44 L28,44 Z M28,51 L35,51 L35,55 L28,55 Z M28,62 L35,62 L35,66 L28,66 Z" />
+    <path android:fillColor="#216B4B" android:pathData="M53,60 L61,68 L77,48 Q79,46 81,49 L83,51 Q85,53 83,55 L64,79 Q62,82 59,79 L49,69 Q47,67 49,65 L51,61 Q52,59 53,60 Z" />
+    <path android:fillColor="#A9D0AF" android:pathData="M58,67 L61,70 L73,55 L75,57 L61,74 L55,68 Z" />
 </vector>

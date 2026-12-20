@@ -9,6 +9,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.workswithoutsignal.presentation.TodayRoute
 import com.workswithoutsignal.presentation.LogVisitRoute
+import com.workswithoutsignal.presentation.SyncedVisitsRoute
 import com.workswithoutsignal.domain.model.Visit
 import com.workswithoutsignal.ui.theme.WorksWithoutSignalTheme
 
@@ -25,6 +26,7 @@ class MainActivity : ComponentActivity() {
                         TodayRoute(
                             onAddVisit = { selectedVisit.value = null; navController.navigate("log") },
                             onEditVisit = { visit -> selectedVisit.value = visit; navController.navigate("log") },
+                            onShowSynced = { navController.navigate("synced") },
                         )
                     }
                     composable("log") {
@@ -35,6 +37,10 @@ class MainActivity : ComponentActivity() {
                             visit = selectedVisit.value,
                             viewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(parentEntry),
                         )
+                    }
+                    composable("synced") {
+                        val parentEntry = remember(it) { navController.getBackStackEntry("today") }
+                        SyncedVisitsRoute(onBack = { navController.popBackStack() }, viewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(parentEntry))
                     }
                 }
             }

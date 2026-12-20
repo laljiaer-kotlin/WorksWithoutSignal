@@ -5,4 +5,5 @@ import javax.inject.Inject
 
 class ObserveTodayVisits @Inject constructor(private val repository: VisitRepository) {
     operator fun invoke() = repository.observeToday()
+    fun synced() = repository.observeSynced()
 }
