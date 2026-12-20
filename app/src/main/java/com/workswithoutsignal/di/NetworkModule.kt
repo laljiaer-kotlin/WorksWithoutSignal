@@ -15,7 +15,8 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
-    @Provides @Singleton
+    @Provides
+    @Singleton
     fun provideOkHttpClient(): OkHttpClient {
         val loggingInterceptor = HttpLoggingInterceptor().apply {
             level = if (BuildConfig.DEBUG) {
@@ -29,14 +30,16 @@ object NetworkModule {
             .build()
     }
 
-    @Provides @Singleton
+    @Provides
+    @Singleton
     fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit = Retrofit.Builder()
         // Android emulator loopback address for the Spring Boot service running on the host Mac.
-        .baseUrl("http://192.168.0.10:8080/")
+        .baseUrl("https://localshopagent.onrender.com/")
         .client(okHttpClient)
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 
-    @Provides @Singleton
+    @Provides
+    @Singleton
     fun provideVisitUploadApi(retrofit: Retrofit): VisitUploadApi = retrofit.create(VisitUploadApi::class.java)
 }
